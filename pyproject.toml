@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fastcore"
+version = "0.1.0"
+description = "A production-grade ASGI web framework"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "Felix Owino", email = "felixokoth5@gmail.com"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "pydantic>=2.0.0",
+    "python-multipart>=0.0.6",  # For form data
+    "typing-extensions>=4.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "httpx>=0.24.0",           # For testing
+    "uvicorn>=0.23.0",         # ASGI server
+    "ruff>=0.1.0",             # Linter & formatter
+    "mypy>=1.5.0",             # Type checker
+]
+
+[project.urls]
+Homepage = "https://github.com/juniorfelix998/fastcore"
+Documentation = "https://fastcore.readthedocs.io"
+Repository = "https://github.com/juniorfelix998/fastcore"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --cov=fastcore --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "N", "W", "B", "ANN", "ASYNC"]
+ignore = ["ANN101", "ANN102"]  # No need for self/cls annotations
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
